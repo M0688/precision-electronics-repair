@@ -208,7 +208,7 @@ function finish(state, jobNo) {
 let JOBNO = '';
 let KIND = 'quote';
 let NO_FEE = false;
-let FEE = '£60';
+let FEE = '£40';
 
 async function start() {
   if (!QID || !TOKEN) return fail('This quote link is incomplete. Please use the exact link we emailed you.');
@@ -244,7 +244,7 @@ async function start() {
     }
     // No diagnosis was needed, so declining costs nothing.
     NO_FEE = q.diag_fee_applies === false;
-    FEE = '£' + Number(q.diag_fee || 60).toFixed(0);
+    FEE = '£' + Number(q.diag_fee || 40).toFixed(0);
     if (!NO_FEE && KIND !== 'estimate') $('feeLine').textContent = 'No further work happens until you decide. If you decline, our ' + FEE + ' diagnostic fee applies (plus return postage if we post it back).';
     if (NO_FEE && KIND !== 'estimate') {
       $('feeLine').textContent = 'No further work happens until you decide. There is no diagnostic fee on this job — the fault was clear from the start — so if you decline, the only charge is return postage if we post it back.';

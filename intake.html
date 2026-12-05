@@ -203,7 +203,7 @@ const KEY = (params.get('k') || '').trim();
 const $ = id => document.getElementById(id);
 const loading = $('loading'), errorBox = $('error'), formArea = $('formArea');
 let NO_DIAG_FEE = false;
-let FEE = '£60';
+let FEE = '£40';
 
 function fail(text) {
   loading.classList.remove('show');
@@ -387,7 +387,7 @@ async function start() {
     // Obvious faults need no diagnosis. renderItems settles the wording,
     // because it depends on how many items they're sending.
     NO_DIAG_FEE = result.diag_fee_applies === false;
-    FEE = '£' + Number(result.diag_fee || 60).toFixed(0);
+    FEE = '£' + Number(result.diag_fee || 40).toFixed(0);
 
     renderItems();
     loading.classList.remove('show');
