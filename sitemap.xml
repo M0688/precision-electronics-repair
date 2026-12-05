@@ -43,12 +43,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://precisionelectronicsrepair.co.uk/circuit-board-repair-watford.html</loc>
-    <lastmod>2026-10-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://precisionelectronicsrepair.co.uk/vintage-electronics-repair-watford.html</loc>
     <lastmod>2026-10-29</lastmod>
     <changefreq>monthly</changefreq>
@@ -56,7 +50,7 @@
   </url>
   <url>
     <loc>https://precisionelectronicsrepair.co.uk/circuit-board-repair-uk.html</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -74,7 +68,7 @@
   </url>
   <url>
     <loc>https://precisionelectronicsrepair.co.uk/ps5-no-picture.html</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -104,7 +98,7 @@
   </url>
   <url>
     <loc>https://precisionelectronicsrepair.co.uk/bluetooth-speaker-wont-charge.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -119,5 +113,11 @@
     <lastmod>2026-11-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://precisionelectronicsrepair.co.uk/tv-repair-watford.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>
