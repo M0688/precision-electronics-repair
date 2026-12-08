@@ -142,7 +142,7 @@
 
   .book-form { max-width: 460px; margin: 0 auto; text-align: left; }
   .book-form label { display: block; font-weight: 600; margin: 0 0 6px; color: var(--white); }
-  .book-form input { width: 100%; box-sizing: border-box; padding: 13px 14px; border-radius: 6px; border: 1px solid #c9d1e0; font: inherit; font-size: 16px; margin-bottom: 16px; }
+  .book-form input, .book-form select, .book-form textarea { width: 100%; background: #fff; color: #1f2733; box-sizing: border-box; padding: 13px 14px; border-radius: 6px; border: 1px solid #c9d1e0; font: inherit; font-size: 16px; margin-bottom: 16px; }
   .book-form .opt { font-weight: 400; color: #b9c3d6; }
   .book-form button { width: 100%; border: 0; cursor: pointer; font: inherit; font-size: 17px; }
   .book-form button:disabled { opacity: .6; cursor: default; }
@@ -301,7 +301,7 @@
   <section id="book" class="contact">
     <div class="wrap">
       <h2>Book a repair</h2>
-      <p>Enter your details and we'll email you a job number and your booking form. It takes a couple of minutes to fill in. Once you've sent it, we'll email you a <strong>free, no-obligation estimate</strong>.</p>
+      <p>Tell us what's wrong and we'll email you a <strong>free, no-obligation estimate</strong>, plus your job number and booking form for when you're ready to send it in.</p>
       <form class="book-form" id="bookForm" novalidate>
         <label for="bkName">Your name</label>
         <input id="bkName" name="name" autocomplete="name" required>
@@ -309,8 +309,18 @@
         <input id="bkEmail" name="email" type="email" autocomplete="email" required>
         <label for="bkPhone">Phone <span class="opt">(optional)</span></label>
         <input id="bkPhone" name="phone" type="tel" autocomplete="tel">
+        <label for="bkItem">What needs repairing?</label>
+        <select id="bkItem" name="item" required>
+          <option value="">Choose one</option>
+          <option>Phone or tablet</option><option>Laptop or computer</option><option>Games console or controller</option>
+          <option>Audio equipment</option><option>TV (up to 32")</option><option>Circuit board</option><option>Other</option>
+        </select>
+        <label for="bkModel">Make and model, or board number <span class="opt">(optional)</span></label>
+        <input id="bkModel" name="model" placeholder="e.g. PS5 Slim, or K03CE-C-A">
+        <label for="bkFault">What's wrong with it?</label>
+        <textarea id="bkFault" name="fault" rows="4" required placeholder="Describe the fault in your own words."></textarea>
         <div class="book-trap" aria-hidden="true"><label for="bkWebsite">Leave this empty</label><input id="bkWebsite" name="website" tabindex="-1" autocomplete="off"></div>
-        <button type="submit" class="btn" id="bkBtn">Email me my booking form</button>
+        <button type="submit" class="btn" id="bkBtn">Get my free estimate</button>
       </form>
       <div class="book-msg" id="bookMsg" role="status" aria-live="polite"></div>
     </div>
@@ -352,20 +362,23 @@
     var name = form.name.value.trim(), email = form.email.value.trim();
     if (!name) { show("err", "Please enter your name."); form.name.focus(); return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { show("err", "Please enter a valid email address."); form.email.focus(); return; }
+    var item = form.item.value, model = form.model.value.trim(), fault = form.fault.value.trim();
+    if (!item) { show("err", "Please choose what needs repairing."); form.item.focus(); return; }
+    if (!fault) { show("err", "Please tell us what's wrong with it."); form.fault.focus(); return; }
     btn.disabled = true; btn.textContent = "Sending…"; msg.className = "book-msg"; 
     try {
       var res = await fetch(URL, {
         method: "POST",
         headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY },
-        body: JSON.stringify({ name: name, email: email, phone: form.phone.value.trim(), website: form.website.value })
+        body: JSON.stringify({ name: name, email: email, phone: form.phone.value.trim(), website: form.website.value, item: item, model: model, fault: fault })
       });
       var out = await res.json().catch(function () { return {}; });
       if (!res.ok || !out.ok) throw new Error(out.error || "Something went wrong. Please try again.");
       form.style.display = "none";
-      show("ok", "Check your email. We've sent your booking form to " + email + " (job " + out.job_number + "). If it's not there in a few minutes, check your junk folder.");
+      show("ok", "Thanks, we've got it (job " + out.job_number + "). We'll email your free estimate to " + email + ". We've also sent your booking form for when you're ready. If nothing arrives in a few minutes, check your junk folder.");
     } catch (err) {
       show("err", err.message || "Something went wrong. Please try again.");
-      btn.disabled = false; btn.textContent = "Email me my booking form";
+      btn.disabled = false; btn.textContent = "Get my free estimate";
     }
   });
 })();

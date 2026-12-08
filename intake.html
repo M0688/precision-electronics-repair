@@ -390,6 +390,15 @@ async function start() {
     FEE = '£' + Number(result.diag_fee || 40).toFixed(0);
 
     renderItems();
+
+    // What they told us on the website's first form: fill it in so they don't type it twice.
+    const enq = result.enquiry;
+    if (enq) {
+      const sel = $('device_type_1');
+      if (enq.item && sel && !sel.value && [...sel.options].some(o => o.value === enq.item || o.text === enq.item)) sel.value = enq.item;
+      if (enq.model && $('make_model_1') && !$('make_model_1').value) $('make_model_1').value = enq.model;
+      if (enq.fault && $('fault_description_1') && !$('fault_description_1').value) $('fault_description_1').value = enq.fault;
+    }
     loading.classList.remove('show');
     formArea.style.display = 'block';
   } catch (e) {
