@@ -117,6 +117,19 @@
           </div>
         </div>
 
+        <div id="formBlock" style="display:none">
+          <div class="block" style="background:#f8fafc">
+            <div class="klabel">Happy to go ahead?</div>
+            <p style="margin:0 0 14px">Fill in your booking form. It only takes a minute: we've already put in what you
+              told us, so it's your return address, our terms and anything you'd like to add.</p>
+            <p style="margin:0 0 16px"><a id="formLink" href="#" style="background:#1B2A4A;color:#fff;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:8px;display:inline-block;">Fill in your booking form</a></p>
+            <p style="margin:0 0 14px">Once it's in, we'll email you your job number, an address label and packing slips,
+              so you can post the item to us. Or you can drop it off at our workshop in Watford by appointment.</p>
+            <p style="margin:0" class="small"><strong>The price is still an estimate.</strong> Once the item is with us we
+              inspect it, and if the price needs to change we'll ask you to approve it before any work is done.</p>
+          </div>
+        </div>
+
         <div id="postBlock" style="display:none">
           <div class="block" style="background:#f8fafc">
             <div class="klabel">Sending it in</div>
@@ -239,7 +252,13 @@ async function start() {
       $('answerBtns').style.display = 'none';
       $('noteLabel').style.display = 'none';
       $('note').style.display = 'none';
-      $('postBlock').style.display = 'block';
+      if (q.has_form === false) {
+        // Answering an enquiry: the booking form comes next, the label and job number after it.
+        $('formBlock').style.display = 'block';
+        $('formLink').href = 'intake.html?job=' + encodeURIComponent(q.job_number) + '&k=' + encodeURIComponent(q.access_key);
+      } else {
+        $('postBlock').style.display = 'block';
+      }
       $('bookLink').href = 'book.html?job=' + encodeURIComponent(q.job_number) + '&k=' + encodeURIComponent(q.access_key);
     }
     // No diagnosis was needed, so declining costs nothing.
@@ -262,6 +281,8 @@ async function start() {
 
     $('jobNo').textContent = q.job_number;
     $('item').textContent = q.item || q.fault || 'your item';
+    // No job number until the booking form is in.
+    if (KIND === 'estimate' && q.has_form === false) $('jobNo').parentElement.textContent = q.item || q.fault || 'Your item';
 
     // One of several items you sent — say so, so the total isn't mistaken
     // for the whole job.

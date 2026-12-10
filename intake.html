@@ -110,7 +110,7 @@
 
       <div id="formArea" style="display:none">
         <h1>Repair booking form</h1>
-        <p class="jobline">Job number: <strong id="jobLabel"></strong></p>
+        <span id="jobLabel" style="display:none"></span>
 
         <form id="intakeForm" novalidate>
 
@@ -177,7 +177,14 @@
         <div class="ref" id="doneRef"></div>
         <div id="doneJobs" style="display:none;margin-top:18px;text-align:left"></div>
         <p class="hint" id="photoNote"></p>
-        <p style="margin-top:22px">We'll be in touch by email with what to do next. You can check where your repair is up to at any time:</p>
+        <div id="sendIn" style="display:none;margin-top:22px;text-align:left;border:1px solid #d9dee6;border-radius:10px;padding:16px 18px;background:#fbfcfd">
+          <p style="margin:0 0 10px"><strong>Sending it in</strong></p>
+          <p style="margin:0 0 12px">We've emailed you a copy of this form with your address label and packing slips attached. Print them, tape the label to the parcel, and put each packing slip in with its item.</p>
+          <p style="margin:0 0 12px"><button type="button" id="labelBtn" style="background:#1B2A4A;color:#fff;border:0;font-weight:700;padding:11px 20px;border-radius:8px;cursor:pointer;font-size:15px">Download your label and packing slips</button></p>
+          <p style="margin:0 0 12px">Send to: Precision Electronics Repair, 262D Boundary Way, Watford, Hertfordshire, WD25 7SX. It's an address label, not prepaid postage.</p>
+          <p style="margin:0">Rather bring it in yourself? <a id="dropLink" href="#">Pick a time to drop it off</a>.</p>
+        </div>
+        <p style="margin-top:22px" id="nextLine">We'll be in touch by email with what to do next. You can check where your repair is up to at any time:</p>
         <p><a id="trackLink" href="#" style="display:inline-block;background:#1B2A4A;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:8px">Track this repair</a></p>
       </div>
 
@@ -192,6 +199,7 @@
   </div>
 </footer>
 
+<script src="vendor/jspdf.umd.min.js"></script>
 <script>
 const SUPABASE_URL = 'https://eazzljgezdownmcddeyr.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_Tk5nuWw8LkpIb73ttPIlBw_zdT567D6';
@@ -481,6 +489,22 @@ $('intakeForm').addEventListener('submit', async (ev) => {
   try {
     const result = await rpc('submit_intake', { p_job_number: JOB, p_key: KEY, p_payload: payload });
     let photoMsg = '';
+    // Address label and packing slips (one slip per item, each with its job number).
+    // They go with the copy of the form now, not with the estimate (10 Dec 2026).
+    let labelDoc = null, labelB64 = null;
+    try {
+      const made0 = (result && result.jobs && result.jobs.length) ? result.jobs : [{ job_number: JOB, position: 1 }];
+      const { buildLabelPdf } = await import('./label-pdf.js');
+      labelDoc = await buildLabelPdf({
+        customer_name: payload.customer_name,
+        customer_address: payload.address,
+        items: made0.map((j, i) => {
+          const it = items[(j.position || i + 1) - 1] || {};
+          return { job_number: j.job_number, item: it.make_model || it.device_type || j.item, fault: it.fault_description, accessories: it.accessories };
+        })
+      });
+      labelB64 = labelDoc.output('datauristring').split(',')[1];
+    } catch (e) { labelDoc = null; labelB64 = null; }
     // send the customer their copy (failure here must not lose the form)
     fetch(SUPABASE_URL + '/functions/v1/send-intake-copy', {
       method: 'POST',
@@ -489,7 +513,7 @@ $('intakeForm').addEventListener('submit', async (ev) => {
         'Authorization': 'Bearer ' + SUPABASE_KEY,
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({ job_number: JOB, key: KEY })
+      body: JSON.stringify({ job_number: JOB, key: KEY, label_base64: labelB64 })
     }).catch(() => {});
     try {
       const photos = await uploadPhotos();
@@ -519,6 +543,12 @@ $('intakeForm').addEventListener('submit', async (ev) => {
     $('doneRef').textContent = (result && result.reference ? result.reference.slice(0, 16) : JOB);
     $('photoNote').textContent = photoMsg;
     $('trackLink').href = 'track.html?job=' + encodeURIComponent(JOB) + '&k=' + encodeURIComponent(KEY);
+    if (labelDoc) {
+      $('sendIn').style.display = 'block';
+      $('labelBtn').addEventListener('click', () => labelDoc.save(JOB + '-label-and-packing-slips.pdf'));
+      $('dropLink').href = 'book.html?job=' + encodeURIComponent(JOB) + '&k=' + encodeURIComponent(KEY);
+      $('nextLine').textContent = 'You can check where your repair is up to at any time:';
+    }
     $('done').style.display = 'block';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch (e) {

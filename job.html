@@ -755,7 +755,7 @@ async function loadClaim(jobId) {
 const BEFORE_ARRIVAL = ['new', 'awaiting_intake', 'intake_received', 'dropoff_requested', 'dropoff_booked', 'in_post'];
 
 const KIND_NOTE = {
-  estimate: 'An estimate is a price given before you have seen the item. It needs no answer — the customer gets the price, an address label and a packing slip, and sending the item in is their answer. The firm price comes after you have inspected it.',
+  estimate: 'An estimate is a price given before you have seen the item. If they haven\'t filled in a booking form yet, they get the price and their booking form link (no job number yet); the job number, address label and packing slips go out once the form is in. If the form is already in, they get the price with the label and slips. The firm price comes after you have inspected it.',
   quote: 'A quote is a price given after you have inspected the item. The customer approves or declines it, and nothing is done until they have.',
   warranty: 'A warranty repair costs the customer nothing. They get an email with what you found and fixed, and £0.00 to pay. There\'s nothing for them to answer and no invoice is needed. Sending it sets the job to Ready.'
 };
@@ -766,7 +766,7 @@ function setQuoteKind(status) {
   }
   const kind = $('qKind').value;
   $('qKindNote').textContent = KIND_NOTE[kind];
-  $('quoteBtn').textContent = kind === 'estimate' ? 'Send estimate & address label' : kind === 'warranty' ? 'Send warranty report' : 'Send quote to customer';
+  $('quoteBtn').textContent = kind === 'estimate' ? (JOBROW && !(JOBROW.has_intake || JOBROW.booked_by_hand) ? 'Send estimate & booking form' : 'Send estimate & address label') : kind === 'warranty' ? 'Send warranty report' : 'Send quote to customer';
   const w = kind === 'warranty';
   document.querySelectorAll('.qPriceBit').forEach(el => { el.style.display = w ? 'none' : ''; });
   // Estimates: the item hasn't been seen, so one figure, no parts split and no postage — always "plus return postage".
@@ -2301,7 +2301,10 @@ $('quoteBtn').addEventListener('click', async () => {
   // packing slip per item booked in together. Job numbers go on the slips,
   // which travel inside with each item — never on the outside of the parcel.
   let labelBase64 = null;
-  if (kind === 'estimate') {
+  // No booking form yet (a website enquiry): the estimate carries the booking form link instead,
+  // and the label and slips go out once the form is in (10 Dec 2026).
+  const enquiry = kind === 'estimate' && !(JOBROW.has_intake || JOBROW.booked_by_hand);
+  if (kind === 'estimate' && !enquiry) {
     try {
       const self = {
         job_number: JOB,
@@ -2341,7 +2344,11 @@ $('quoteBtn').addEventListener('click', async () => {
   const token = qrow.quote_token || qrow.token;
   const link = 'https://precisionelectronicsrepair.co.uk/quote.html?q=' + quoteId + '&k=' + token;
   const hi = JOBROW.customer_name ? ('Hi ' + JOBROW.customer_name.split(' ')[0] + ', ') : '';
-  const msg = kind === 'estimate'
+  const msg = enquiry
+    ? hi + 'thanks for your enquiry. My estimate for the repair is £' + amount.toFixed(2) + (F.post == null ? ' + return postage' : '') + '. ' + (work ? work + ' ' : '') +
+      'It is an estimate based on what you have told me, so the price may change once it is on the bench, and I will confirm before doing any work. ' +
+      'If you are happy to go ahead, the estimate and your booking form are here: ' + link
+    : kind === 'estimate'
     ? hi + 'here is an estimate for ' + JOB + ': £' + amount.toFixed(2) + (F.post == null ? ' + return postage' : '') + '. ' + work +
       ' — that is based on what you have told me, so the price may change once it is on the bench, and I will confirm before doing any work. ' +
       'No need to reply: just post it to me when you are ready. Your address label, packing slip and the full details are here: ' + link

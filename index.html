@@ -266,7 +266,7 @@
       <h2>How it works</h2>
       <p class="lead">Simple, tracked and documented from start to finish.</p>
       <div class="steps">
-        <div class="step"><h3>Book online</h3><p>Enter your name and email below and fill in the booking form we send you. We'll reply with a free, no-obligation estimate.</p></div>
+        <div class="step"><h3>Get an estimate</h3><p>Tell us what's wrong using the form below. We'll email you a free, no-obligation estimate. If you're happy with it, fill in the short booking form we send with it.</p></div>
         <div class="step"><h3>Send or drop off</h3><p>Post it to us from anywhere in the UK, or drop off by appointment in Watford.</p></div>
         <div class="step"><h3>Diagnosis &amp; quote</h3><p>We find the fault and send you a fixed price. Nothing happens without your approval.</p></div>
         <div class="step"><h3>Repair &amp; test</h3><p>We carry out the repair and fully test it.</p></div>
@@ -301,7 +301,7 @@
   <section id="book" class="contact">
     <div class="wrap">
       <h2>Book a repair</h2>
-      <p>Tell us what's wrong and we'll email you a <strong>free, no-obligation estimate</strong>, plus your job number and booking form for when you're ready to send it in.</p>
+      <p>Tell us what's wrong and we'll email you a <strong>free, no-obligation estimate</strong>. Nothing is booked or agreed until you've seen the price.</p>
       <form class="book-form" id="bookForm" novalidate>
         <label for="bkName">Your name</label>
         <input id="bkName" name="name" autocomplete="name" required>
@@ -375,7 +375,7 @@
       var out = await res.json().catch(function () { return {}; });
       if (!res.ok || !out.ok) throw new Error(out.error || "Something went wrong. Please try again.");
       form.style.display = "none";
-      show("ok", "Thanks, we've got it (job " + out.job_number + "). We'll email your free estimate to " + email + ". We've also sent your booking form for when you're ready. If nothing arrives in a few minutes, check your junk folder.");
+      show("ok", "Thanks, we've got your enquiry. We'll email your free, no-obligation estimate to " + email + ". Nothing is booked or agreed until you've seen the price. We've sent you a quick confirmation now; if it doesn't arrive in a few minutes, check your junk folder.");
     } catch (err) {
       show("err", err.message || "Something went wrong. Please try again.");
       btn.disabled = false; btn.textContent = "Get my free estimate";
