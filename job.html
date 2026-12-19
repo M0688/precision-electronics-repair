@@ -1096,7 +1096,14 @@ async function loadQuotes(jobId) {
   const { data: shots } = await sb.from('quote_photos').select('*').eq('job_id', jobId);
   const byQuote = {};
   (shots || []).forEach(p => { (byQuote[p.quote_id] = byQuote[p.quote_id] || []).push(p); });
-  const publicUrl = path => SUPABASE_URL + '/storage/v1/object/public/quote-photos/' + path;
+  // The quote-photos bucket is private (19 Dec 2026): sign each photo for an hour, as the signed-in admin.
+  const signed = {};
+  const paths = (shots || []).map(p => p.storage_path);
+  if (paths.length) {
+    const { data: urls } = await sb.storage.from('quote-photos').createSignedUrls(paths, 3600);
+    (urls || []).forEach(u => { if (u.signedUrl) signed[u.path] = u.signedUrl; });
+  }
+  const publicUrl = path => signed[path] || '';
 
   $('quoteList').innerHTML = QUOTES.map(q => {
     const isEst = (q.kind || 'quote') === 'estimate';

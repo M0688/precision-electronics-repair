@@ -150,8 +150,9 @@
               262D Boundary Way<br>Watford<br>Hertfordshire<br>WD25 7SX<br>
             </div>
           </div>
-          <p class="small">Once it lands we'll inspect it and send you a firm price to approve. Nothing is charged
-            before that, and if you change your mind you don't need to do anything at all.</p>
+          <p class="small">Once it lands we'll inspect it and send you a firm price to approve. Where we need to find
+            the fault, a diagnostic fee applies if you decline the repair or it can't be repaired (see our <a href="terms.html">terms</a>).
+            If you decide not to send it, you don't need to do anything.</p>
         </div>
       </div>
 
@@ -272,7 +273,8 @@ async function start() {
     const shots = q.photos || [];
     if (shots.length) {
       $('photos').innerHTML = shots.map(p => {
-        const url = SUPABASE_URL + '/storage/v1/object/public/quote-photos/' + p.path;
+        // The photo bucket is private: the quote-photo function checks this quote's link and hands back a short-lived signed URL.
+        const url = SUPABASE_URL + '/functions/v1/quote-photo?q=' + encodeURIComponent(QID) + '&k=' + encodeURIComponent(TOKEN) + '&p=' + encodeURIComponent(p.path);
         return `<a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="Photo of the repair"
           style="width:100%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block"></a>`;
       }).join('');
