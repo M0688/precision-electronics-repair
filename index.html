@@ -87,6 +87,8 @@
   nav a:hover { color: var(--navy); text-decoration: underline; }
   nav a.btn-sm { background: var(--navy); color: var(--white); padding: 9px 16px; border-radius: 6px; }
   nav a.btn-sm:hover { background: var(--navy-dark); text-decoration: none; color: var(--white); }
+  nav a.nav-biz { color: var(--navy); border: 1.5px solid var(--navy); padding: 8px 14px; border-radius: 6px; }
+  nav a.nav-biz:hover { background: var(--navy); color: var(--white); text-decoration: none; }
 
   /* Hero */
   .hero { background: var(--navy); color: var(--white); padding: 80px 0 72px; }
@@ -170,6 +172,7 @@
     header img { height: 42px; }
     nav a { display: none; }
     nav a.btn-sm { display: inline-block; margin-left: 0; }
+    nav a.nav-biz { display: inline-block; margin: 0 8px 0 0; padding: 7px 10px; font-size: 13px; }
     .hero { padding: 56px 0 52px; }
     .hero h1 { font-size: 32px; }
     .hero p { font-size: 17px; }
@@ -192,6 +195,7 @@
       <a href="#prices">Prices</a>
       <a href="work.html">Our work</a>
       <a href="#how">How it works</a>
+      <a href="commercial-electronics-repair.html" class="nav-biz">Business customers</a>
       <a href="#book" class="btn-sm">Book a repair</a>
     </nav>
   </div>
@@ -207,9 +211,10 @@
   <section class="hero">
     <div class="wrap">
       <h1>Expert electronics repair, down to the component.</h1>
-      <p>Phones, laptops, consoles, audio and more, repaired at component level, not just part-swapped. Drop-off by appointment in Watford, or mail-in from anywhere in the UK.</p>
+      <p>For home and business customers. Phones, laptops, consoles, audio, commercial equipment and more, repaired at component level, not just part-swapped. Drop-off by appointment in Watford, or mail-in from anywhere in the UK.</p>
       <a href="#book" class="btn">Book a repair</a>
       <a href="#prices" class="btn btn-outline">See prices</a>
+      <a href="commercial-electronics-repair.html" class="btn btn-outline">For businesses</a>
       <div class="trust">
         <div><strong>12-month warranty</strong>workmanship and parts</div>
         <div><strong>No fix, no fee</strong>just return postage</div>
@@ -258,6 +263,19 @@
       </table>
       <p class="note"><strong>You only pay a diagnostic fee if we actually have to diagnose something.</strong> If you already know what's wrong — a cracked screen, a dead HDMI or charging port, a snapped connector — there's nothing to work out, so there's no fee. We just price the repair. Parts are charged separately where needed. If we can't repair your item, there's no charge for our time — you only pay return postage. Where a diagnostic fee did apply and you decline the repair we've quoted, the £40 stands.</p>
       <p class="note"><strong>Prices are for the repair. If we post it back, return postage is added at cost</strong> — exactly what the carrier charges us — whatever the outcome. Collect in person in Watford by appointment and there's no postage to pay.</p>
+    </div>
+  </section>
+
+  <section id="business" style="background:#eef2f8">
+    <div class="wrap">
+      <h2>Repairs for businesses too</h2>
+      <p class="lead" style="margin-bottom:0">Equipment your business relies on doesn't have to be replaced when it fails. We repair it, so you spend less and get it back in use sooner. Commercial repairs are quoted individually, based on the equipment and the fault.</p>
+      <div class="review" style="background:#fff;border:1px solid #e2e6ec;border-left:4px solid #1B2A4A;border-radius:8px;padding:22px 26px;margin-top:18px;max-width:760px">
+        <div style="color:#e3a008;font-size:18px;letter-spacing:2px" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote style="margin:8px 0;font-size:17px">&ldquo;I run an arcade machine event hire business, and Precision Electronics Repair has repaired and upgraded various machines for me over the past few years. They’re reliable, do a great job and are easy to deal with. I’d happily recommend them.&rdquo;</blockquote>
+        <cite style="font-style:normal;font-size:14px;color:#5a6474">John H., arcade machine event hire &middot; Google review</cite>
+      </div>
+      <p style="margin-top:24px"><a href="commercial-electronics-repair.html" class="btn">Commercial electronics repair</a></p>
     </div>
   </section>
 
@@ -324,11 +342,13 @@
         <input id="bkEmail" name="email" type="email" autocomplete="email" required>
         <label for="bkPhone">Phone <span class="opt">(optional)</span></label>
         <input id="bkPhone" name="phone" type="tel" autocomplete="tel">
+        <label for="bkCompany">Company name <span class="opt">(optional)</span></label>
+        <input id="bkCompany" name="company" autocomplete="organization">
         <label for="bkItem">What needs repairing?</label>
         <select id="bkItem" name="item" required>
           <option value="">Choose one</option>
           <option>Phone or tablet</option><option>Laptop or computer</option><option>Games console or controller</option>
-          <option>Audio equipment</option><option>TV (up to 32")</option><option>Circuit board</option><option>Other</option>
+          <option>Audio equipment</option><option>TV (up to 32")</option><option>Circuit board</option><option>Commercial equipment</option><option>Other</option>
         </select>
         <label for="bkModel">Make and model, or board number <span class="opt">(optional)</span></label>
         <input id="bkModel" name="model" placeholder="e.g. PS5 Slim, or K03CE-C-A">
@@ -385,7 +405,7 @@
       var res = await fetch(URL, {
         method: "POST",
         headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY },
-        body: JSON.stringify({ name: name, email: email, phone: form.phone.value.trim(), website: form.website.value, item: item, model: model, fault: fault })
+        body: JSON.stringify({ name: name, email: email, phone: form.phone.value.trim(), website: form.website.value, company: form.company.value.trim(), item: item, model: model, fault: fault })
       });
       var out = await res.json().catch(function () { return {}; });
       if (!res.ok || !out.ok) throw new Error(out.error || "Something went wrong. Please try again.");
