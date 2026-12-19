@@ -3,22 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Precision Electronics Repair | Watford &amp; UK Mail-In</title>
-<meta name="description" content="Component-level electronics repair for phones, laptops, consoles, audio and small TVs. Drop-off by appointment in Watford, Hertfordshire, or UK-wide mail-in.">
+<title>Precision Electronics Repair | Business &amp; Home Electronics Repair | Watford &amp; UK</title>
+<meta name="description" content="Electronics repair for businesses and private customers: phones, laptops, consoles, audio, TVs and commercial equipment, repaired at component level. Workshop in Watford, Hertfordshire, or UK-wide mail-in. Get a free estimate.">
 <link rel="canonical" href="https://precisionelectronicsrepair.co.uk/">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Precision Electronics Repair | Watford &amp; UK Mail-In">
-<meta property="og:description" content="Component-level electronics repair for phones, laptops, consoles, audio and small TVs. Drop-off by appointment in Watford, or UK-wide mail-in.">
+<meta property="og:title" content="Precision Electronics Repair | Business &amp; Home Electronics Repair">
+<meta property="og:description" content="Electronics repair for businesses and private customers: phones, laptops, consoles, audio, TVs and commercial equipment, repaired at component level. Workshop in Watford, Hertfordshire, or UK-wide mail-in. Get a free estimate.">
 <meta property="og:url" content="https://precisionelectronicsrepair.co.uk/">
 <meta property="og:image" content="https://precisionelectronicsrepair.co.uk/logo.png">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ElectronicsStore",
+  "@type": "LocalBusiness",
+  "description": "Electronics repair for businesses and private customers, at a workshop in Watford, Hertfordshire, with UK-wide mail-in.",
   "name": "Precision Electronics Repair",
   "url": "https://precisionelectronicsrepair.co.uk/",
   "image": "https://precisionelectronicsrepair.co.uk/logo.png",
@@ -44,12 +45,11 @@
     "opens": "09:00", "closes": "17:00"
   }],
   "makesOffer": [
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Commercial electronics repair" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Phone and tablet board repair" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Laptop and computer board repair" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Games console repair" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Audio equipment repair" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Vintage electronics repair" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Air conditioning PCB repair" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Audio and speaker repair" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "TV repair up to 32 inches" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Microsoldering and BGA rework" } }
@@ -80,12 +80,17 @@
 
   /* Header */
   header { border-bottom: 1px solid var(--line); background: var(--white); position: sticky; top: 0; z-index: 10; }
+  header .topbar { background: var(--navy); text-align: center; font-size: 14px; line-height: 1; padding: 7px 12px; }
+  header .topbar a { color: #fff; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
+  header .topbar a:hover { text-decoration: underline; }
   header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
   header img { height: 52px; width: auto; display: block; }
   nav a { margin-left: 24px; text-decoration: none; font-weight: 600; font-size: 15px; color: var(--ink); }
   nav a:hover { color: var(--navy); text-decoration: underline; }
   nav a.btn-sm { background: var(--navy); color: var(--white); padding: 9px 16px; border-radius: 6px; }
   nav a.btn-sm:hover { background: var(--navy-dark); text-decoration: none; color: var(--white); }
+  nav .ns { display: none; }
+  section[id] { scroll-margin-top: 110px; }
   nav a.nav-biz { color: var(--navy); border: 1.5px solid var(--navy); padding: 8px 14px; border-radius: 6px; }
   nav a.nav-biz:hover { background: var(--navy); color: var(--white); text-decoration: none; }
 
@@ -148,6 +153,8 @@
   .book-form button { width: 100%; border: 0; cursor: pointer; font: inherit; font-size: 17px; }
   .book-form button:disabled { opacity: .6; cursor: default; }
   .book-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .contact .book-note, .book-note { font-size: 13px; color: #b9c3d6; margin: 14px 0 0; line-height: 1.5; text-align: left; }
+  .contact .book-note a { color: #fff; }
   .book-msg { max-width: 460px; margin: 16px auto 0; padding: 14px 16px; border-radius: 8px; text-align: left; font-size: 15px; display: none; }
   .book-msg.ok { display: block; background: #e7f5ec; color: #1c6b3c; }
   .book-msg.err { display: block; background: #fdecec; color: #9b1c1c; }
@@ -172,6 +179,8 @@
     nav a { display: none; }
     nav a.btn-sm { display: inline-block; margin-left: 0; }
     nav a.nav-biz { display: inline-block; margin: 0 8px 0 0; padding: 7px 10px; font-size: 13px; }
+    nav .nl { display: none; } nav .ns { display: inline; }
+    nav { white-space: nowrap; }
     .hero { padding: 56px 0 52px; }
     .hero h1 { font-size: 32px; }
     .hero p { font-size: 17px; }
@@ -187,14 +196,15 @@
 <body>
 
 <header>
+  <div class="topbar"><a href="tel:+447522124273"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>Call 07522 124273</a></div>
   <div class="wrap">
     <a href="#top" aria-label="Precision Electronics Repair home"><img src="logo.png" alt="Precision Electronics Repair"></a>
     <nav>
       <a href="#repairs">Repairs</a>
       <a href="work.html">Our work</a>
       <a href="#how">How it works</a>
-      <a href="commercial-electronics-repair.html" class="nav-biz">Business customers</a>
-      <a href="#book" class="btn-sm">Book a repair</a>
+      <a href="commercial-electronics-repair.html" class="nav-biz">Business<span class="nl"> customers</span></a>
+      <a href="/#book" class="btn-sm"><span class="nl">Get a free</span><span class="ns">Free</span> estimate</a>
     </nav>
   </div>
 </header>
@@ -205,7 +215,7 @@
     <div class="wrap">
       <h1>Expert electronics repair, down to the component.</h1>
       <p>For home and business customers. Phones, laptops, consoles, audio, commercial equipment and more, repaired at component level, not just part-swapped. Drop-off by appointment in Watford, or mail-in from anywhere in the UK.</p>
-      <a href="#book" class="btn">Book a repair</a>
+      <a href="#book" class="btn">Get a free estimate</a>
       <a href="commercial-electronics-repair.html" class="btn btn-outline">For businesses</a>
       <div class="trust">
         <div><strong>Free estimate</strong>no obligation</div>
@@ -219,12 +229,13 @@
       <h2>What we repair</h2>
       <p class="lead">If it has a circuit board, there's a good chance we can fix it. We diagnose the actual fault instead of just swapping parts.</p>
       <div class="grid">
+        <div class="card" style="grid-column:1/-1;border-left:4px solid var(--navy)"><h3><a href="commercial-electronics-repair.html">Commercial equipment</a></h3><p>Electronic equipment your business owns and relies on, repaired instead of replaced. Workshop-based, quoted individually. <a href="commercial-electronics-repair.html">Commercial repair &rarr;</a></p></div>
         <div class="card"><h3><a href="phone-tablet-repair-watford.html">Phones &amp; tablets</a></h3><p>Charging ports, no power, liquid damage and board faults. <a href="phone-tablet-repair-watford.html">Phone repair &rarr;</a></p></div>
         <div class="card"><h3><a href="laptop-repair-watford.html">Laptops &amp; computers</a></h3><p>No power, no boot, charging circuits and motherboard repair. <a href="laptop-repair-watford.html">Laptop repair &rarr;</a></p></div>
         <div class="card"><h3><a href="console-repair-watford.html">Games consoles</a></h3><p>HDMI ports, power faults and controller repairs. <a href="console-repair-watford.html">Console repair &rarr;</a></p></div>
         <div class="card"><h3>Audio equipment</h3><p>Amplifiers, speakers and audio electronics, including vintage hi-fi. <a href="audio-speaker-repair-watford.html">Audio repair &rarr;</a> &middot; <a href="vintage-electronics-repair-watford.html">Vintage repair &rarr;</a></p></div>
         <div class="card"><h3><a href="tv-repair-watford.html">TVs up to 32"</a></h3><p>Power boards, main boards and no-picture faults. <a href="tv-repair-watford.html">TV repair &rarr;</a></p></div>
-        <div class="card"><h3><a href="circuit-board-repair-uk.html">Circuit boards</a></h3><p>General board repair, microsoldering and BGA rework. <a href="circuit-board-repair-uk.html">Board repair &rarr;</a> &middot; <a href="air-con-pcb-repair.html">Air con boards &rarr;</a></p></div>
+        <div class="card"><h3><a href="circuit-board-repair-uk.html">Circuit boards</a></h3><p>General board repair, microsoldering and BGA rework. <a href="circuit-board-repair-uk.html">Board repair &rarr;</a></p></div>
       </div>
       <div class="exclude">
         <strong>We don't currently repair:</strong> medical devices, vehicle safety systems (e.g. airbags, ABS), gas appliances or boiler controls, or any other safety-critical equipment.
@@ -253,7 +264,7 @@
         <div class="step"><h3>Get an estimate</h3><p>Tell us what's wrong using the form below. We'll email you a free, no-obligation estimate. If you're happy with it, fill in the short booking form we send with it.</p></div>
         <div class="step"><h3>Send or drop off</h3><p>Post it to us from anywhere in the UK, or drop off by appointment in Watford.</p></div>
         <div class="step"><h3>Diagnosis &amp; quote</h3><p>We find the fault and send you a fixed price. Nothing happens without your approval.</p></div>
-        <div class="step"><h3>Repair &amp; test</h3><p>We carry out the repair and fully test it.</p></div>
+        <div class="step"><h3>Repair &amp; test</h3><p>We carry out the repair and test it as far as the equipment allows: on the bench, and in the complete unit where we have it.</p></div>
         <div class="step"><h3>Back to you</h3><p>Returned securely, or ready to collect.</p></div>
       </div>
     </div>
@@ -299,8 +310,8 @@
 
   <section id="book" class="contact">
     <div class="wrap">
-      <h2>Book a repair</h2>
-      <p>Tell us what's wrong and we'll email you a <strong>free, no-obligation estimate</strong>. Nothing is booked or agreed until you've seen the price.</p>
+      <h2>Get a free estimate</h2>
+      <p>Tell us what's wrong and we'll email you a <strong>free, no-obligation estimate</strong> based on your description. Nothing is booked or agreed until you've seen it.</p>
       <form class="book-form" id="bookForm" novalidate>
         <label for="bkName">Your name</label>
         <input id="bkName" name="name" autocomplete="name" required>
@@ -317,11 +328,12 @@
           <option>Audio equipment</option><option>TV (up to 32")</option><option>Circuit board</option><option>Commercial equipment</option><option>Other</option>
         </select>
         <label for="bkModel">Make and model, or board number <span class="opt">(optional)</span></label>
-        <input id="bkModel" name="model" placeholder="e.g. PS5 Slim, or K03CE-C-A">
+        <input id="bkModel" name="model" placeholder="e.g. PS5 Slim, or a board number">
         <label for="bkFault">What's wrong with it?</label>
         <textarea id="bkFault" name="fault" rows="4" required placeholder="Describe the fault in your own words."></textarea>
         <div class="book-trap" aria-hidden="true"><label for="bkWebsite">Leave this empty</label><input id="bkWebsite" name="website" tabindex="-1" autocomplete="off"></div>
         <button type="submit" class="btn" id="bkBtn">Get my free estimate</button>
+        <p class="book-note">The estimate is free. If you then send or bring the item in, a diagnostic fee applies where we need to find the fault on the bench, including if it can't be repaired. See our <a href="terms.html">terms</a>. How we use your details: <a href="privacy.html">privacy notice</a>.</p>
       </form>
       <div class="book-msg" id="bookMsg" role="status" aria-live="polite"></div>
     </div>
@@ -354,6 +366,24 @@
 
 <script>
 (function () {
+  // Preselect the item type from a link such as /?item=commercial#book. The visitor can still change it.
+  var map = { commercial: "Commercial equipment", phone: "Phone or tablet", laptop: "Laptop or computer", console: "Games console or controller", audio: "Audio equipment", tv: 'TV (up to 32")', board: "Circuit board" };
+  var want = map[new URLSearchParams(location.search).get("item") || ""];
+  var sel = document.getElementById("bkItem");
+  if (want && sel) sel.value = want;
+})();
+// Where the enquiry came from: the page that linked here, or the search engine / site that sent the visitor.
+// Read from the browser's referrer when the form is sent. No cookies or storage.
+function enquirySource() {
+  var p = new URLSearchParams(location.search).get("item");
+  try {
+    if (!document.referrer) return p ? "link:" + p : "direct";
+    var u = new URL(document.referrer);
+    var s = u.host === location.host ? u.pathname : u.host;
+    return s;
+  } catch (e) { return "unknown"; }
+}
+(function () {
   var URL = "https://eazzljgezdownmcddeyr.supabase.co/functions/v1/request-booking";
   var KEY = "sb_publishable_Tk5nuWw8LkpIb73ttPIlBw_zdT567D6";
   var form = document.getElementById("bookForm"), msg = document.getElementById("bookMsg"), btn = document.getElementById("bkBtn");
@@ -371,7 +401,7 @@
       var res = await fetch(URL, {
         method: "POST",
         headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY },
-        body: JSON.stringify({ name: name, email: email, phone: form.phone.value.trim(), website: form.website.value, company: form.company.value.trim(), item: item, model: model, fault: fault })
+        body: JSON.stringify({ name: name, email: email, phone: form.phone.value.trim(), website: form.website.value, company: form.company.value.trim(), source: enquirySource(), item: item, model: model, fault: fault })
       });
       var out = await res.json().catch(function () { return {}; });
       if (!res.ok || !out.ok) throw new Error(out.error || "Something went wrong. Please try again.");

@@ -157,7 +157,7 @@
 
           <fieldset>
             <legend>Please confirm</legend>
-            <div class="check" id="diagRow"><input type="checkbox" id="agree_diagnostic"><label for="agree_diagnostic">I understand the <strong>diagnostic fee</strong>. It's deducted from the repair price if I go ahead, applies if I decline a quoted repair, and is waived if the item can't be repaired.</label></div>
+            <div class="check" id="diagRow"><input type="checkbox" id="agree_diagnostic"><label for="agree_diagnostic">I understand the <strong>diagnostic fee</strong>. It's deducted from the repair price if I go ahead, applies if I decline a quoted repair, and still applies if the item can't be repaired, in which case I get a written diagnostic report.</label></div>
             <p class="hint" id="noDiagNote" style="display:none;margin:0 0 14px;padding:10px 14px;background:#e7f2ec;border:1px solid #bcdcca;border-radius:8px;color:#1c6b3c"><strong>No diagnostic fee on this job.</strong> The fault is already clear, so there's nothing to diagnose. You'll get a price for the repair and nothing happens until you approve it.</p>
             <div class="check"><input type="checkbox" id="agree_terms"><label for="agree_terms">I have read and accept the <a href="terms.html" target="_blank">terms of service</a>, including the warranty terms, and that <strong>return postage is charged at cost on every item we post back</strong>, whatever the outcome.</label></div>
             <div class="check"><input type="checkbox" id="agree_uncollected"><label for="agree_uncollected">I understand that items left uncollected for 90 days after repeated contact may be sold at auction to recover costs, with any surplus returned to me.</label></div>
@@ -331,8 +331,8 @@ function setDiagWording() {
     $('diagRow').style.display = '';
     $('noDiagNote').style.display = 'none';
     $('agree_diagnostic').closest('.check').querySelector('label').innerHTML = many
-      ? 'I understand the <strong>' + FEE + ' diagnostic fee</strong>, charged per item where the fault has to be found. It\'s deducted from that item\'s repair price if I go ahead, applies if I decline a quoted repair, and is waived if an item can\'t be repaired. You will tell me which items carry a fee before charging anything.'
-      : 'I understand the <strong>' + FEE + ' diagnostic fee</strong>. It\'s deducted from the repair price if I go ahead, applies if I decline a quoted repair, and is waived if the item can\'t be repaired.';
+      ? 'I understand the <strong>' + FEE + ' diagnostic fee</strong>, charged per item where the fault has to be found. It\'s deducted from that item\'s repair price if I go ahead, applies if I decline a quoted repair, and still applies if an item can\'t be repaired, with a written diagnostic report. You will tell me which items carry a fee before charging anything.'
+      : 'I understand the <strong>' + FEE + ' diagnostic fee</strong>. It\'s deducted from the repair price if I go ahead, applies if I decline a quoted repair, and still applies if the item can\'t be repaired, in which case I get a written diagnostic report.';
     return;
   }
 

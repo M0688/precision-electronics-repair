@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Controller Stick Drift: Can It Be Fixed? PS5, Xbox &amp; Switch | UK Repair</title>
-<meta name="description" content="Controller stick drift on a PS5, Xbox or Switch controller? Why it happens, what to try first, and how it's fixed for good with magnetic TMR sticks. UK-wide by post, or drop-off in Watford.">
+<meta name="description" content="Controller stick drift on a PS5, Xbox or Switch controller? Why it happens, what to try first, and how magnetic TMR sticks avoid the usual wear. UK-wide by post, or drop-off in Watford.">
 <link rel="canonical" href="https://precisionelectronicsrepair.co.uk/controller-stick-drift.html">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Controller stick drift: can it be fixed?">
-<meta property="og:description" content="Controller stick drift on a PS5, Xbox or Switch controller? Why it happens, what to try first, and how it's fixed for good with magnetic TMR sticks. UK-wide by post, or drop-off in Watford.">
+<meta property="og:description" content="Controller stick drift on a PS5, Xbox or Switch controller? Why it happens, what to try first, and how magnetic TMR sticks avoid the usual wear. UK-wide by post, or drop-off in Watford.">
 <meta property="og:url" content="https://precisionelectronicsrepair.co.uk/controller-stick-drift.html">
 <meta property="og:image" content="https://precisionelectronicsrepair.co.uk/work/controller-tmr-sticks.jpg">
 <script type="application/ld+json">
@@ -18,7 +18,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Controller stick drift: can it be fixed?",
-  "description": "Controller stick drift on a PS5, Xbox or Switch controller? Why it happens, what to try first, and how it's fixed for good with magnetic TMR sticks. UK-wide by post, or drop-off in Watford.",
+  "description": "Controller stick drift on a PS5, Xbox or Switch controller? Why it happens, what to try first, and how magnetic TMR sticks avoid the usual wear. UK-wide by post, or drop-off in Watford.",
   "url": "https://precisionelectronicsrepair.co.uk/controller-stick-drift.html",
   "author": {
     "@type": "Organization",
@@ -53,7 +53,7 @@
     },
     {
       "@type": "Question",
-      "name": "Can stick drift be fixed for good?",
+      "name": "Can I stop stick drift coming back?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Replacing the stick with another standard one fixes it until that one wears too. We can fit magnetic TMR stick modules instead, which sense position without anything rubbing, so they don't wear the same way."
@@ -91,12 +91,17 @@
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
   header { border-bottom: 1px solid var(--line); background: var(--white); position: sticky; top: 0; z-index: 10; }
+  header .topbar { background: var(--navy); text-align: center; font-size: 14px; line-height: 1; padding: 7px 12px; }
+  header .topbar a { color: #fff; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
+  header .topbar a:hover { text-decoration: underline; }
   header .wrap { display: flex; align-items: center; justify-content: space-between; height: 78px; }
   header img { height: 46px; display: block; }
   nav a { margin-left: 24px; text-decoration: none; font-weight: 600; font-size: 15px; color: var(--ink); }
   nav a:hover { color: var(--navy); text-decoration: underline; }
   nav a.btn-sm { background: var(--navy); color: var(--white); padding: 9px 16px; border-radius: 6px; }
   nav a.btn-sm:hover { background: var(--navy-dark); text-decoration: none; color: var(--white); }
+  nav .ns { display: none; }
+  section[id] { scroll-margin-top: 110px; }
   nav a.nav-biz { color: var(--navy); border: 1.5px solid var(--navy); padding: 8px 14px; border-radius: 6px; }
   nav a.nav-biz:hover { background: var(--navy); color: var(--white); text-decoration: none; }
 
@@ -136,6 +141,8 @@
     nav a { display: none; }
     nav a.btn-sm { display: inline-block; margin-left: 0; }
     nav a.nav-biz { display: inline-block; margin: 0 8px 0 0; padding: 7px 10px; font-size: 13px; }
+    nav .nl { display: none; } nav .ns { display: inline; }
+    nav { white-space: nowrap; }
     .intro h1 { font-size: 30px; }
     section { padding: 46px 0; }
   }
@@ -177,13 +184,14 @@
 <body id="top">
 
 <header>
+  <div class="topbar"><a href="tel:+447522124273"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>Call 07522 124273</a></div>
   <div class="wrap">
-    <a href="index.html" aria-label="Precision Electronics Repair home"><img src="logo.png" alt="Precision Electronics Repair"></a>
+    <a href="/" aria-label="Precision Electronics Repair home"><img src="logo.png" alt="Precision Electronics Repair"></a>
     <nav>
-      <a href="index.html#repairs">Repairs</a>
-      <a href="index.html#how">How it works</a>
-      <a href="commercial-electronics-repair.html" class="nav-biz">Business customers</a>
-      <a href="index.html#contact" class="btn-sm">Get a quote</a>
+      <a href="/#repairs">Repairs</a>
+      <a href="/#how">How it works</a>
+      <a href="commercial-electronics-repair.html" class="nav-biz">Business<span class="nl"> customers</span></a>
+      <a href="/#book" class="btn-sm"><span class="nl">Get a free</span><span class="ns">Free</span> estimate</a>
     </nav>
   </div>
 </header>
@@ -236,7 +244,7 @@
     <div class="faq">
       <h3>Why do controller sticks drift?</h3>
       <p>Standard sticks have a wiper that rubs against a carbon track to read the stick's position. Over time the track wears, and the controller reads a position that isn't there.</p>
-      <h3>Can stick drift be fixed for good?</h3>
+      <h3>Can I stop stick drift coming back?</h3>
       <p>Replacing the stick with another standard one fixes it until that one wears too. We can fit magnetic TMR stick modules instead, which sense position without anything rubbing, so they don't wear the same way.</p>
       <h3>Which controllers do you repair?</h3>
       <p>PS5 DualSense, PS4 DualShock 4, Xbox controllers and Nintendo Switch Joy-Cons, among others.</p>
@@ -250,14 +258,14 @@
   <div class="wrap">
     <h2>Still not working?</h2>
     <p>Post it to us from anywhere in the UK, or drop it off by appointment in Watford. Tell us what it's doing and we'll email you a free, no-obligation estimate.</p>
-    <a class="btn" href="index.html#book">Book a repair</a>
+    <a class="btn" href="/#book">Get a free estimate</a>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <div>&copy; 2026 Precision Electronics Repair &middot; Watford, Hertfordshire</div>
-    <div><a href="index.html">Home</a> &middot; <a href="our-mission.html">Our mission</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a></div>
+    <div><a href="/">Home</a> &middot; <a href="our-mission.html">Our mission</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a></div>
   </div>
 </footer>
 
