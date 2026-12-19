@@ -62,9 +62,7 @@ export function chrome(active) {
   const tabs = [
     ['workshop.html', 'Jobs', 'jobs'],
     ['invoices.html', 'Invoices', 'invoices'],
-    ['parts.html', 'Parts', 'parts'],
     ['contacts.html', 'Contacts', 'contacts'],
-    ['tests.html', 'Tests', 'tests'],
     ['resources.html', 'Resources', 'resources'],
     ['reports.html', 'Reports', 'reports'],
     ['settings.html', 'Settings', 'settings']
