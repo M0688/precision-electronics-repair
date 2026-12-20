@@ -97,8 +97,11 @@
     <!-- Dashboard -->
     <div id="app" style="display:none">
 
-      <div class="card">
-        <h2>New job</h2>
+      <div class="card" id="newJobCard" data-tab="none" style="display:none">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+          <h2 style="margin:0">New job</h2>
+          <button class="send" id="newJobClose" type="button" style="margin-left:auto">Close</button>
+        </div>
         <div id="newMsg" class="msg"></div>
 
         <label for="custSearch">Customer</label>
@@ -179,6 +182,7 @@
 
       <div class="card" data-tab-default>
         <h2>Jobs</h2>
+        <button class="primary" id="newJobBtn" type="button" style="margin:0 0 14px">+ New job</button>
         <div id="jobsMsg" class="msg"></div>
         <div class="jobtools">
           <input type="search" id="jobSearch" placeholder="Search job number, customer, item or fault" autocomplete="off">
@@ -205,6 +209,15 @@
 </main>
 
 <script type="module">
+// New job opens from the button on the Jobs tab (19 Dec 2026), not as its own tab.
+{
+  const card = document.getElementById('newJobCard');
+  document.getElementById('newJobBtn').addEventListener('click', () => {
+    card.style.display = '';
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('newJobClose').addEventListener('click', () => { card.style.display = 'none'; });
+}
 import { sb, SUPABASE_URL, SUPABASE_KEY, chrome, startMail } from './crm.js';
 
 // Tabs stay hidden until you're signed in.
