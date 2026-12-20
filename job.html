@@ -22,7 +22,7 @@
   .jfacts { display: flex; flex-wrap: wrap; gap: 10px 36px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
   .jfacts div { font-size: 14px; font-weight: 600; color: var(--ink); }
   .jfacts small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
-  .jlayout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start; }
+  .jlayout { display: block; }
   .jside { position: sticky; top: 138px; display: flex; flex-direction: column; gap: 14px; }
   .jside .card { margin: 0; padding: 18px; }
   .jside h2 { margin: 0 0 12px; }
@@ -182,6 +182,49 @@
         <p class="sub" style="margin:16px 0 0">
           <a id="trackLink" href="#" target="_blank" rel="noopener">See what the customer sees</a>
         </p>
+
+        <div style="border-top:1px solid var(--line);margin-top:20px;padding-top:18px">
+          <h3 style="margin:0 0 10px;font-size:16px">Status</h3>
+          <label for="status" style="display:none">Status</label>
+          <select id="status">
+              <option value="awaiting_intake">Awaiting booking form</option>
+              <option value="intake_received">Form received</option>
+              <option value="estimated">Estimate sent</option>
+              <option value="dropoff_requested">Drop-off requested</option>
+              <option value="dropoff_booked">Drop-off confirmed</option>
+              <option value="in_post">In the post to us</option>
+              <option value="arrived">Item arrived</option>
+              <option value="in_diagnosis">In diagnosis</option>
+              <option value="quoted">Quote sent</option>
+              <option value="approved">Quote approved</option>
+              <option value="declined">Quote declined</option>
+              <option value="awaiting_parts">Awaiting parts</option>
+              <option value="in_repair">In repair</option>
+              <option value="testing">Testing</option>
+              <option value="ready">Ready</option>
+              <option value="invoiced">Invoiced</option>
+              <option value="paid">Paid</option>
+              <option value="returned">Returned</option>
+              <option value="unrepairable">Unrepairable</option>
+              <option value="closed">Expired (closed)</option>
+            </select>
+          <button class="primary" id="statusBtn" style="margin-top:4px">Save status</button>
+        <div id="nvBanner" style="display:none;background:rgba(255,107,94,.1);border:1px solid rgba(255,107,94,.45);border-radius:10px;padding:10px 14px;margin:0 0 12px"></div>
+          <div id="nvPanel" style="display:none;border:1px solid rgba(255,107,94,.45);border-radius:10px;padding:14px 16px;margin:0 0 14px">
+            <div style="font-weight:700;color:var(--red);margin-bottom:8px">Why isn't the repair viable?</div>
+            <div id="nvReasons" style="display:grid;gap:6px;margin-bottom:10px"></div>
+            <input type="text" id="nvOther" placeholder="Type the reason" style="display:none">
+            <label for="nvNote" style="margin-top:4px">Details <span style="font-weight:400;color:var(--muted)">(optional, goes on the report)</span></label>
+            <textarea id="nvNote" style="min-height:60px" placeholder="e.g. heavy corrosion under the main IC, tracks eaten through"></textarea>
+            <button type="button" class="primary" id="nvSave" style="margin:0;background:#b3261e;border-color:var(--red)">Mark as not viable</button>
+            <button type="button" class="send" id="nvCancel" style="margin:0 0 0 6px">Cancel</button>
+            <div id="nvMsg" class="msg" style="margin-top:10px"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+            <button type="button" class="send danger" id="nvBtn">Repair not viable</button>
+            <button type="button" class="send danger" id="delJob">Delete job</button>
+          </div>
+        </div>
         </div>
       </details>
 
@@ -374,68 +417,10 @@
       </details>
       </div>
 
-      <aside class="jside">
-        <div data-tab="none" class="card">
-          <h2>Status</h2>
-          <label for="status" style="display:none">Status</label>
-          <select id="status">
-              <option value="awaiting_intake">Awaiting booking form</option>
-              <option value="intake_received">Form received</option>
-              <option value="estimated">Estimate sent</option>
-              <option value="dropoff_requested">Drop-off requested</option>
-              <option value="dropoff_booked">Drop-off confirmed</option>
-              <option value="in_post">In the post to us</option>
-              <option value="arrived">Item arrived</option>
-              <option value="in_diagnosis">In diagnosis</option>
-              <option value="quoted">Quote sent</option>
-              <option value="approved">Quote approved</option>
-              <option value="declined">Quote declined</option>
-              <option value="awaiting_parts">Awaiting parts</option>
-              <option value="in_repair">In repair</option>
-              <option value="testing">Testing</option>
-              <option value="ready">Ready</option>
-              <option value="invoiced">Invoiced</option>
-              <option value="paid">Paid</option>
-              <option value="returned">Returned</option>
-              <option value="unrepairable">Unrepairable</option>
-              <option value="closed">Expired (closed)</option>
-            </select>
-          <button class="primary" id="statusBtn" style="width:100%;margin-top:-4px">Save status</button>
-        <div id="nvBanner" style="display:none;background:rgba(255,107,94,.1);border:1px solid rgba(255,107,94,.45);border-radius:10px;padding:10px 14px;margin:0 0 12px"></div>
-          <div id="nvPanel" style="display:none;border:1px solid rgba(255,107,94,.45);border-radius:10px;padding:14px 16px;margin:0 0 14px">
-            <div style="font-weight:700;color:var(--red);margin-bottom:8px">Why isn't the repair viable?</div>
-            <div id="nvReasons" style="display:grid;gap:6px;margin-bottom:10px"></div>
-            <input type="text" id="nvOther" placeholder="Type the reason" style="display:none">
-            <label for="nvNote" style="margin-top:4px">Details <span style="font-weight:400;color:var(--muted)">(optional, goes on the report)</span></label>
-            <textarea id="nvNote" style="min-height:60px" placeholder="e.g. heavy corrosion under the main IC, tracks eaten through"></textarea>
-            <button type="button" class="primary" id="nvSave" style="margin:0;background:#b3261e;border-color:var(--red)">Mark as not viable</button>
-            <button type="button" class="send" id="nvCancel" style="margin:0 0 0 6px">Cancel</button>
-            <div id="nvMsg" class="msg" style="margin-top:10px"></div>
-          </div>
-        </div>
-
-        <div data-tab="none" class="card" id="moneyCard">
-          <h2>Money</h2>
-          <div id="moneyBody"><p class="sub" style="margin:0">Loading…</p></div>
-        </div>
-
-        <div data-tab="none" class="card" id="retCard">
-          <h2>Getting it back</h2>
-          <div id="retRow">
-            <select id="retSel">
-              <option value="">Not asked yet</option>
-              <option value="post">Post it back</option>
-              <option value="collect">Collecting (no postage)</option>
-            </select>
-            <span id="retMsg" class="hint"></span>
-          </div>
-        </div>
-
-        <div class="card jdanger">
-          <button type="button" class="send danger" id="nvBtn">Repair not viable</button>
-          <button type="button" class="send danger" id="delJob">Delete job</button>
-        </div>
-      </aside>
+      <div hidden>
+        <div id="moneyCard"><div id="moneyBody"></div></div>
+        <div id="retCard"><div id="retRow"><select id="retSel"><option value="">Not asked yet</option><option value="post">Post it back</option><option value="collect">Collecting (no postage)</option></select><span id="retMsg" class="hint"></span></div></div>
+      </div>
       </div>
 
 
@@ -2413,7 +2398,7 @@ load();
 <script>
 // Sections become tabs. Counts (notes, messages, quotes…) show on each tab.
 (function () {
-  const LABEL = { 'Workshop photos': 'Photos', 'Booking form': 'Booking', 'Price the job': 'Price', 'Parts used': 'Parts',
+  const LABEL = { 'Workshop photos': 'Photos', 'Booking form': 'Overview', 'Price the job': 'Price', 'Parts used': 'Parts',
                   'Time log': 'Time', 'Invoice': 'Invoice', 'Diagnostic assistant': 'Diagnose', 'Repair report': 'Report',
                   'Communication': 'Messages', 'Work notes': 'Notes' };
   const secs = [...document.querySelectorAll('details.sec')];
