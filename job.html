@@ -447,7 +447,7 @@
 
 <script src="vendor/jspdf.umd.min.js"></script>
 <script type="module">
-import { buildInvoicePdf, buildReceiptPdf } from './invoice-pdf.js?v=4';
+import { buildInvoicePdf, buildReceiptPdf } from './invoice-pdf.js?v=5';
 import { buildLabelPdf } from './label-pdf.js';
 import { sb, SUPABASE_URL, SUPABASE_KEY, chrome, startMail } from './crm.js';
 
@@ -1145,8 +1145,7 @@ function fillInvoiceDescription() {
   if (siblings.length) {
     LINES = [];
     siblings.forEach(b => {
-      const bits = [b.item, b.quote_work].filter(Boolean);
-      splitQuote(LINES, b.job_number + ' · ' + bits.join(' — '), b.quote_parts,
+      splitQuote(LINES, b.job_number + ' · ' + (b.quote_work || 'Repair'), b.quote_parts,
         { labour: b.quote_labour != null ? b.quote_labour : b.quote_amount, parts: b.quote_parts_amount, postage: b.quote_postage },
         b.quote_id || null, b.id, siblings.length > 1 ? b.job_number + ' · ' : '');
     });
@@ -1161,18 +1160,15 @@ function fillInvoiceDescription() {
   const item = JOBROW.make_model || JOBROW.device_type || '';
 
   if (approved) {
-    const bits = [item, approved.work_summary].filter(Boolean);
     LINES = [];
-    splitQuote(LINES, bits.join(' — '), approved.parts_note,
+    splitQuote(LINES, approved.work_summary || 'Repair', approved.parts_note,
       { labour: approved.labour != null ? approved.labour : approved.amount, parts: approved.parts, postage: approved.postage },
       approved.id, JOBROW.id, '');
     $('iDescNote').textContent = 'Taken from the approved quote. Edit anything that changed.' + retNote();
   } else {
-    const bits = [item, JOBROW.fault_description ? 'Fault reported: ' + JOBROW.fault_description : ''].filter(Boolean);
-    LINES = [{ description: bits.join(' — ') || 'Repair work', amount: 0, quote_id: null, job_ref: JOBROW.id },
+    LINES = [{ description: '', amount: 0, quote_id: null, job_ref: JOBROW.id },
              ...usageLines(JOBROW.id, '')];
-    $('iDescNote').textContent = 'Nothing approved yet, so this is from the job details' +
-      (USAGE.some(u => u.job_id === JOBROW.id) ? ' and the parts you used' : '') + '. Fill in the price before you send.';
+    $('iDescNote').textContent = 'Type what you did and the price.';
   }
   drawLines();
 }
@@ -1569,11 +1565,10 @@ $('iJobGo').addEventListener('click', async () => {
   const item = j.make_model || j.device_type || '';
   const before = LINES.length;
   if (q) {
-    splitQuote(LINES, num + ' · ' + [item, q.work_summary].filter(Boolean).join(' — '), q.parts_note,
+    splitQuote(LINES, num + ' · ' + (q.work_summary || 'Repair'), q.parts_note,
       { labour: q.labour != null ? q.labour : q.amount, parts: q.parts, postage: q.postage }, q.id, j.id, num + ' · ');
   } else {
-    LINES.push({ description: num + ' · ' + ([item, j.fault_description ? 'Fault reported: ' + j.fault_description : ''].filter(Boolean).join(' — ') || 'Repair work'),
-                 amount: 0, quote_id: null, job_ref: j.id });
+    LINES.push({ description: num + ' · ', amount: 0, quote_id: null, job_ref: j.id });
   }
   drawLines();
   saveInvDraft();

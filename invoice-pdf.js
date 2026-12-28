@@ -144,7 +144,7 @@ export function buildInvoicePdf(d) {
     const sp = splitLine(r);
     const text = doc.splitTextToSize(sp.desc, 88);
     const last = n === rows.length - 1;
-    const showItem = last && d.item && rows.length === 1;
+    const showItem = false; // 28 Dec 2026: only the lines typed on the invoice are shown
     const rowH = Math.max(14, text.length * 5 + 8 + (showItem ? 4 : 0));
     doc.rect(L, y, R - L, rowH);
     doc.text(text, L + 4, y + 7);

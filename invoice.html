@@ -113,7 +113,7 @@
 
 <script src="vendor/jspdf.umd.min.js"></script>
 <script type="module">
-import { buildInvoicePdf, splitLine } from './invoice-pdf.js?v=4';
+import { buildInvoicePdf, splitLine } from './invoice-pdf.js?v=5';
 
 const SUPABASE_URL = 'https://eazzljgezdownmcddeyr.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_Tk5nuWw8LkpIb73ttPIlBw_zdT567D6';
@@ -143,7 +143,7 @@ async function start() {
     DATA = d;
 
     $('invNo').textContent = 'Invoice ' + d.invoice_number;
-    $('sub').textContent = 'Job ' + d.job_number + (d.item ? ' · ' + d.item : '');
+    $('sub').textContent = 'Job ' + d.job_number;
     // Several items on one invoice get a line each.
     const rows = d.lines || [];
     if (rows.length) {
