@@ -49,7 +49,7 @@
       </div>
 
       <div id="again" class="acts" style="display:none">
-        <button id="resend" class="alt">Email their receipt and thank-you again</button>
+        <button id="resend" class="alt">Email their receipt and thank-you</button>
       </div>
 
       <p style="margin:18px 0 0"><a id="jobLink" href="#">Open the job</a> · <a href="workshop.html">Workshop</a></p>
@@ -116,16 +116,17 @@ async function start() {
     $('payAsk').style.display = 'block';
     $('sub').textContent = R.pay_intent === 'bank'
       ? 'They told us they\'d paid by bank transfer — check it\'s arrived.'
-      : 'Take payment, then press one of the buttons below. Their receipt and thank-you go out straight away.';
+      : 'Take payment, then press one of the buttons below. Nothing is emailed until you send the receipt.';
     return;
   }
   if (!R.changed) {
-    $('sub').textContent = 'Paid in full. Their thank-you email went out when you first scanned.';
+    $('sub').textContent = 'Paid in full.';
     $('again').style.display = 'flex';
     return;
   }
-  $('sub').textContent = 'Paid in full. Sending their receipt and thank-you…';
-  await receipt();
+  // Nothing goes out automatically (28 Dec 2026): send the receipt with the button.
+  $('sub').textContent = 'Paid in full. Their receipt hasn\'t been sent yet.';
+  $('again').style.display = 'flex';
 }
 
 async function pay(method) {
@@ -136,8 +137,8 @@ async function pay(method) {
     return show($('msg'), error.message, 'err');
   }
   $('payAsk').style.display = 'none';
-  $('sub').textContent = money(R.invoice_amount) + ' paid by ' + method + '. Sending their receipt and thank-you…';
-  await receipt();
+  $('sub').textContent = money(R.invoice_amount) + ' paid by ' + method + '. Their receipt hasn\'t been sent yet.';
+  $('again').style.display = 'flex';
 }
 
 // Same receipt PDF as the job page, with the "thanks for collecting" email.

@@ -95,7 +95,8 @@ function summary() {
     ['Owed to you', money(owed)],
     ['Unpaid invoices', unpaid.length],
     ['Oldest unpaid', oldest === null ? '—' : oldest + (oldest === 1 ? ' day' : ' days')],
-    ['Paid this month', money(paidMonth)]
+    ['Paid this month', money(paidMonth)],
+    ['Receipts to send', ROWS.filter(r => r.status === 'paid' && !r.receipt_sent_at).length]
   ];
   $('summary').innerHTML = stats.map(([l, n]) => `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
 }
@@ -112,7 +113,9 @@ function render() {
       const paid = r.status === 'paid';
       const age = daysSince(r.issued_at);
       const tag = paid
-        ? `<span class="tag in">Paid</span><div class="muted" style="font-size:12px;margin-top:4px">${when(r.paid_at)} · ${esc(r.paid_method || '')}</div>`
+        ? `<span class="tag in">Paid</span><div class="muted" style="font-size:12px;margin-top:4px">${when(r.paid_at)} · ${esc(r.paid_method || '')}</div>
+           ${r.receipt_sent_at ? '' : `<div style="margin-top:8px"><span class="tag hot">Receipt not sent</span>
+             <div class="acts" style="margin-top:6px"><button class="btn-sm" data-receipt="${r.id}">Send receipt</button></div></div>`}`
         : `<span class="tag ${age > 14 ? 'hot' : 'wait'}">Unpaid · ${age === 0 ? 'today' : age + (age === 1 ? ' day' : ' days')}</span>
            ${r.pay_intent ? `<div style="font-size:12px;margin-top:4px;font-weight:600;color:${r.pay_intent === 'bank' ? 'var(--red, #b3261e)' : 'inherit'}">${r.pay_intent === 'bank' ? 'Says paid by transfer — check bank' : 'Paying cash on collection'}</div>` : ''}
            <div class="acts" style="margin-top:8px">
@@ -130,6 +133,7 @@ function render() {
     }).join('')}</tbody></table>`;
 
   $('list').querySelectorAll('[data-paid]').forEach(btn => btn.addEventListener('click', () => markPaid(btn)));
+  $('list').querySelectorAll('[data-receipt]').forEach(btn => btn.addEventListener('click', () => sendReceiptBtn(btn)));
   $('list').querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', async () => {
     if (!confirm('Delete this ' + (btn.dataset.paidinv ? 'paid invoice and its payment record' : 'invoice') + '? This can\'t be undone.')) return;
     btn.disabled = true;
@@ -148,11 +152,18 @@ async function markPaid(btn) {
   const { error } = await sb.rpc('mark_invoice_paid', { p_invoice_id: row.id, p_method: btn.dataset.method });
   if (error) { show($('msg'), error.message, 'err'); return load(); }
 
+  // Nothing is emailed on "paid" (28 Dec 2026): the row shows "Receipt not sent" with a Send receipt button.
+  show($('msg'), row.invoice_number + ' marked as paid. Nothing has been sent — press "Send receipt" when you\'re ready.', 'ok');
+  load();
+}
+
+async function sendReceiptBtn(btn) {
+  const row = ROWS.find(r => r.id === btn.dataset.receipt);
+  if (!row) return;
+  btn.disabled = true; btn.textContent = 'Sending…';
   const out = await sendReceipt(row);
-  show($('msg'), out.ok
-    ? row.invoice_number + ' marked as paid. Receipt ' + out.receipt_number + ' emailed to ' + out.to + '.'
-    : row.invoice_number + ' marked as paid, but the receipt email failed (' + (out.error || 'unknown error') + '). You can resend it from the job page.',
-    out.ok ? 'ok' : 'err');
+  show($('msg'), out.ok ? 'Receipt ' + out.receipt_number + ' emailed to ' + out.to + '.'
+    : 'The receipt did not send (' + (out.error || 'unknown error') + ').', out.ok ? 'ok' : 'err');
   load();
 }
 

@@ -1792,7 +1792,8 @@ async function loadInvoices(jobId) {
       <div style="color:var(--muted);font-size:12px;margin-top:8px">Raised ${when(v.issued_at)}${v.paid_at ? ' · paid ' + when(v.paid_at) + ' (' + esc(v.paid_method) + ')' : ''}</div>
       ${paid
         ? `<div class="sendrow">
-             <button class="send" data-receipt="${v.id}">Send the receipt again</button>
+             ${v.receipt_sent_at ? '' : '<span class="tag hot" style="align-self:center">Receipt not sent</span>'}
+             <button class="${v.receipt_sent_at ? 'send' : 'primary'}" data-receipt="${v.id}" data-again="${v.receipt_sent_at ? 1 : ''}" style="margin:0">${v.receipt_sent_at ? 'Send the receipt again' : 'Send receipt'}</button>
              ${delBtn('invoices', v.id, 'paid invoice (its payment record goes too)')}
            </div>
            ${v.receipt_number ? `<div style="color:var(--muted);font-size:12px;margin-top:8px">Receipt ${esc(v.receipt_number)}${v.receipt_sent_at ? ' · sent ' + when(v.receipt_sent_at) : ''}</div>` : ''}`
@@ -1828,11 +1829,7 @@ async function loadInvoices(jobId) {
       const paidRow = Array.isArray(res) ? res[0] : res;
       if (paidRow && paidRow.job_settled) $('status').value = 'paid';
 
-      const out = await sendReceipt(btn.dataset.paid);
-      show($('invMsg'), out.ok
-        ? 'Marked as paid. Receipt ' + out.receipt_number + ' emailed to ' + out.to + '.'
-        : 'Marked as paid, but the receipt email failed (' + (out.error || 'unknown error') + ').',
-        out.ok ? 'ok' : 'err');
+      show($('invMsg'), 'Marked as paid. Nothing has been sent — press "Send receipt" when you\'re ready.', 'ok');
 
       loadInvoices(JOBROW.id); loadNotes(JOBROW.id); loadComms(JOBROW.id);
     });
@@ -1857,9 +1854,9 @@ async function loadInvoices(jobId) {
     btn.addEventListener('click', async () => {
       btn.disabled = true; btn.textContent = 'Sending…';
       const out = await sendReceipt(btn.dataset.receipt);
-      btn.disabled = false; btn.textContent = 'Send the receipt again';
+      btn.disabled = false; btn.textContent = btn.dataset.again ? 'Send the receipt again' : 'Send receipt';
       show($('invMsg'), out.ok
-        ? 'Receipt ' + out.receipt_number + ' emailed to ' + out.to + ' again.'
+        ? 'Receipt ' + out.receipt_number + ' emailed to ' + out.to + '.'
         : 'The receipt did not send (' + (out.error || 'unknown error') + ').',
         out.ok ? 'ok' : 'err');
       loadInvoices(JOBROW.id);
