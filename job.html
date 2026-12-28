@@ -1794,6 +1794,7 @@ async function loadInvoices(jobId) {
         ? `<div class="sendrow">
              ${v.receipt_sent_at ? '' : '<span class="tag hot" style="align-self:center">Receipt not sent</span>'}
              <button class="${v.receipt_sent_at ? 'send' : 'primary'}" data-receipt="${v.id}" data-again="${v.receipt_sent_at ? 1 : ''}" style="margin:0">${v.receipt_sent_at ? 'Send the receipt again' : 'Send receipt'}</button>
+             <button class="send" data-edit="${v.id}">Edit lines</button>
              ${delBtn('invoices', v.id, 'paid invoice (its payment record goes too)')}
            </div>
            ${v.receipt_number ? `<div style="color:var(--muted);font-size:12px;margin-top:8px">Receipt ${esc(v.receipt_number)}${v.receipt_sent_at ? ' · sent ' + when(v.receipt_sent_at) : ''}</div>` : ''}`
@@ -1869,8 +1870,13 @@ function setInvButtons() {
   $('invBtn').textContent = EDIT_INV ? 'Save changes & email PDF' : 'Raise invoice & email PDF';
   $('invSave').textContent = EDIT_INV ? 'Save changes, send later' : 'Save invoice, send later';
   $('editBanner').style.display = EDIT_INV ? 'block' : 'none';
+  const paidEdit = !!(EDIT_INV && EDIT_INV.paid != null);
+  $('invBtn').hidden = paidEdit;               // a paid invoice is never emailed from here
+  if (paidEdit) $('invSave').textContent = 'Save changes';
   if (EDIT_INV) {
-    $('editBanner').innerHTML = `<strong>Editing ${esc(EDIT_INV.number)}.</strong> Same invoice number and link. <a href="#" id="editCancel">Cancel editing</a>`;
+    $('editBanner').innerHTML = paidEdit
+      ? `<strong>Editing paid invoice ${esc(EDIT_INV.number)}.</strong> Change the lines as you like — the receipt uses them — but they must still add up to £${EDIT_INV.paid.toFixed(2)}. Nothing is sent when you save. <a href="#" id="editCancel">Cancel editing</a>`
+      : `<strong>Editing ${esc(EDIT_INV.number)}.</strong> Same invoice number and link. <a href="#" id="editCancel">Cancel editing</a>`;
     $('editCancel').addEventListener('click', e => { e.preventDefault(); stopEditing(); });
   }
 }
@@ -1883,12 +1889,13 @@ function stopEditing() {
 async function startEditing(id) {
   hide($('invMsg'));
   const v = INVOICES.find(x => x.id === id);
-  if (!v || v.status === 'paid') return show($('invMsg'), 'Only unpaid invoices can be edited.', 'err');
+  if (!v) return;
   const { data: lines, error } = await sb.from('invoice_lines').select('*').eq('invoice_id', id).order('position');
   if (error) return show($('invMsg'), error.message, 'err');
   const stock = {};
   (lines || []).forEach(l => { if (l.stock_part_id) stock[l.stock_part_id] = (stock[l.stock_part_id] || 0) + (l.stock_qty || 0); });
-  EDIT_INV = { id: v.id, number: v.invoice_number, issued_at: v.issued_at, job_id: v.job_id, stock };
+  EDIT_INV = { id: v.id, number: v.invoice_number, issued_at: v.issued_at, job_id: v.job_id, stock,
+              paid: v.status === 'paid' ? Number(v.amount) : null };
   LINES = [];
   const discs = [];
   for (const l of lines || []) {
@@ -2008,9 +2015,10 @@ async function raiseInvoice(sendNow) {
   $('iWa').target = WA_TARGET;
   if (num) { $('iSms').href = 'sms:+' + num + '?&body=' + encodeURIComponent(msg); $('iSms').style.display = ''; }
   else { $('iSms').style.display = 'none'; }
-  $('iSend').style.display = 'block';
+  $('iSend').style.display = editing && editing.paid != null ? 'none' : 'block';
 
-  if (editing) show($('invMsg'), row.invoice_no + ' updated' + (out.saved ? '. Not sent — email it from the list below when you\'re ready.' : out.ok ? ' and emailed to ' + out.to + '.' : ', but the email failed (' + (out.error || 'unknown error') + ').'), out.saved || out.ok ? 'ok' : 'err');
+  if (editing && editing.paid != null) show($('invMsg'), row.invoice_no + ' updated. Nothing has been sent — use "Send receipt" below to send the receipt with the new lines.', 'ok');
+  else if (editing) show($('invMsg'), row.invoice_no + ' updated' + (out.saved ? '. Not sent — email it from the list below when you\'re ready.' : out.ok ? ' and emailed to ' + out.to + '.' : ', but the email failed (' + (out.error || 'unknown error') + ').'), out.saved || out.ok ? 'ok' : 'err');
   else if (out.saved) show($('invMsg'), row.invoice_no + ' saved, not sent. Email it from the list below when you\'re ready, or use the buttons here.', 'ok');
   else if (out.ok) show($('invMsg'), row.invoice_no + ' emailed to ' + out.to + ' with the PDF' + (out.attached && out.attached.length ? ' and ' + out.attached.join(', ') : '') + ' attached.', 'ok');
   else show($('invMsg'), row.invoice_no + ' created, but the email failed (' + (out.error || 'unknown error') + '). Send the link below instead.', 'err');
