@@ -86,6 +86,9 @@
   header .topbar { background: var(--navy); text-align: center; font-size: 14px; line-height: 1; padding: 7px 12px; }
   header .topbar a { color: #fff; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
   header .topbar a:hover { text-decoration: underline; }
+  header .topbar .tb-price { color: #fff; font-weight: 700; background: rgba(255,255,255,.14); border-radius: 999px; padding: 3px 10px; }
+  header .topbar .tb-sep { color: #9aa6bd; margin: 0 10px; }
+  @media (max-width: 359px) { header .topbar { font-size: 12px; padding: 7px 6px; } header .topbar .tb-sep { margin: 0 5px; } header .topbar .tb-price { padding: 3px 8px; } header .topbar svg { display: none; } }
   header .wrap { display: flex; align-items: center; justify-content: space-between; height: 78px; }
   header img { height: 46px; display: block; }
   nav a { margin-left: 24px; text-decoration: none; font-weight: 600; font-size: 15px; color: var(--ink); }
@@ -176,7 +179,7 @@
 <body id="top">
 
 <header>
-  <div class="topbar"><a href="tel:+447522124273"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>Call 07522 124273</a></div>
+  <div class="topbar"><span class="tb-price">Prices from £80</span><span class="tb-sep" aria-hidden="true">&middot;</span><a href="tel:+447522124273"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>Call 07522 124273</a></div>
   <div class="wrap">
     <a href="/" aria-label="Precision Electronics Repair home"><img src="logo.png" alt="Precision Electronics Repair"></a>
     <nav>
