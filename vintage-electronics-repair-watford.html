@@ -122,6 +122,16 @@
   h2 { font-size: 30px; margin: 0 0 10px; color: var(--navy); letter-spacing: -0.3px; }
   .lead { font-size: 17px; color: var(--muted); max-width: 680px; margin: 0 0 34px; }
 
+  .vcase { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0; background: var(--white); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-top: 8px; }
+  .vcase img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; display: block; background: var(--soft); align-self: start; }
+  .vcase .vbody { padding: 26px 28px; }
+  .vcase h3 { margin: 0 0 6px; font-size: 20px; color: var(--navy); }
+  .vcase .vmeta { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+  .vcase dt { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 700; margin-top: 14px; }
+  .vcase dd { margin: 4px 0 0; font-size: 15px; }
+  .vcase ul { margin: 4px 0 0; padding-left: 20px; }
+  .vcase li { margin: 3px 0; }
+  @media (max-width: 760px) { .vcase { grid-template-columns: 1fr; } .vcase img { height: auto; aspect-ratio: 3 / 4; } }
   .cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
   .case { background: var(--white); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
   .case img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--soft); }
@@ -216,6 +226,38 @@
       <div class="card"><h3>Retro games consoles</h3><p>Older consoles and handhelds, such as Mega Drive, SNES, N64 and the original PlayStation.</p></div>
       <div class="card"><h3>Retro home computers</h3><p>Machines such as the ZX Spectrum, Commodore 64, Amiga and BBC Micro.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="recent-repair" style="background:#eef2f8">
+  <div class="wrap">
+    <h2>Recent vintage repair</h2>
+    <p class="lead">We repair at component level and keep original parts wherever we can, whether it's a valve radio from 1950 or electronics from today.</p>
+    <article class="vcase">
+      <img src="work/westminster-t5534-valve-radio.jpg" alt="Currys Westminster T5534 valve radio from around 1950, repaired and working with its dial lit" loading="lazy" width="900" height="1200">
+      <div class="vbody">
+        <h3>Currys Westminster T5534 valve radio, around 1950</h3>
+        <p class="vmeta">Five-valve superheterodyne radio &middot; about 76 years old &middot; Cheshunt, Hertfordshire</p>
+        <dl>
+          <dt>The fault</dt>
+          <dd>It suddenly stopped working. The dial still lit up, but it couldn't pick up any stations.</dd>
+          <dt>What we found</dt>
+          <dd>Component-level testing showed the original dual 32&nbsp;&micro;F smoothing capacitor in the power supply had deteriorated badly. One section measured about 50% below its rated value.</dd>
+          <dt>What we did</dt>
+          <dd><ul>
+            <li>Replaced both sections of the smoothing capacitor</li>
+            <li>Fitted a new mains plug, as the old one was missing its protective grommet</li>
+            <li>Tested and cleaned all five original valves</li>
+            <li>Serviced the tuning mechanism, controls and waveband selector</li>
+            <li>Inspected and tested the circuitry and transformers</li>
+            <li>Carried out electrical safety, performance and extended running tests</li>
+            <li>Cleaned the chassis and cabinet</li>
+          </ul></dd>
+          <dt>The result</dt>
+          <dd>Repaired and serviced, keeping all five original valves and both original transformers. Back with its owner in full working order.</dd>
+        </dl>
+      </div>
+    </article>
   </div>
 </section>
 
