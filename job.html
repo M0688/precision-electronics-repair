@@ -1735,7 +1735,7 @@ let LASTLABEL = null;
 let INVOICES = [];
 
 // A paid invoice earns a receipt. Built here, emailed by the function.
-async function sendReceipt(invoiceId) {
+async function sendReceipt(invoiceId, opts) {
   try {
     const { data: rows, error } = await sb.from('invoices').select('*').eq('id', invoiceId).maybeSingle();
     if (error || !rows) return { ok: false, error: 'Could not read the invoice back.' };
@@ -1761,6 +1761,7 @@ async function sendReceipt(invoiceId) {
     });
     const base64 = doc.output('datauristring').split(',')[1];
     LASTPDF = { doc, name: (rows.receipt_number || rows.invoice_number) + '.pdf' };
+    if (opts && opts.docOnly) return { ok: true, doc, name: LASTPDF.name };
 
     const { data: sess } = await sb.auth.getSession();
     const res = await fetch(SUPABASE_URL + '/functions/v1/send-receipt', {
@@ -1794,12 +1795,14 @@ async function loadInvoices(jobId) {
         ? `<div class="sendrow">
              ${v.receipt_sent_at ? '' : '<span class="tag hot" style="align-self:center">Receipt not sent</span>'}
              <button class="${v.receipt_sent_at ? 'send' : 'primary'}" data-receipt="${v.id}" data-again="${v.receipt_sent_at ? 1 : ''}" style="margin:0">${v.receipt_sent_at ? 'Send the receipt again' : 'Send receipt'}</button>
+             <button class="send" data-sharerec="${v.id}">Share receipt (text / WhatsApp)</button>
              <button class="send" data-edit="${v.id}">Edit lines</button>
              ${delBtn('invoices', v.id, 'paid invoice (its payment record goes too)')}
            </div>
            ${v.receipt_number ? `<div style="color:var(--muted);font-size:12px;margin-top:8px">Receipt ${esc(v.receipt_number)}${v.receipt_sent_at ? ' · sent ' + when(v.receipt_sent_at) : ''}</div>` : ''}`
         : `<div class="sendrow">
              <button class="send" data-email="${v.id}" style="border-color:var(--navy)">Email invoice to customer</button>
+             <button class="send" data-shareinv="${v.id}">Share PDF (text / WhatsApp)</button>
              <button class="send" data-pdf="${v.id}">Download PDF</button>
              <button class="send" data-edit="${v.id}">Edit</button>
              ${delBtn('invoices', v.id, 'invoice')}
@@ -1845,6 +1848,24 @@ async function loadInvoices(jobId) {
     show($('invMsg'), out.ok ? v.invoice_number + ' emailed to ' + out.to + ' with the PDF' + (out.attached && out.attached.length ? ' and ' + out.attached.join(', ') : '') + ' attached.'
       : v.invoice_number + ' did not send (' + (out.error || 'unknown error') + ').', out.ok ? 'ok' : 'err');
     loadNotes(JOBROW.id); loadComms(JOBROW.id);
+  }));
+  // Share the PDF through the phone's share menu (Messages, WhatsApp...). On a computer it downloads instead.
+  $('invList').querySelectorAll('[data-shareinv]').forEach(btn => btn.addEventListener('click', async () => {
+    const v = INVOICES.find(x => x.id === btn.dataset.shareinv); if (!v) return;
+    const how = await sharePdf(await invoicePdf(v), v.invoice_number + '.pdf');
+    if (how === 'downloaded') show($('invMsg'), 'This device can\'t share files, so the PDF has been downloaded instead.', 'ok');
+  }));
+  $('invList').querySelectorAll('[data-sharerec]').forEach(btn => btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    const r = await sendReceipt(btn.dataset.sharerec, { docOnly: true });
+    btn.disabled = false;
+    if (!r.ok) return show($('invMsg'), r.error || 'Could not make the receipt.', 'err');
+    const how = await sharePdf(r.doc, r.name);
+    if (how === 'shared') {
+      await sb.rpc('mark_receipt_shared', { p_invoice: btn.dataset.sharerec });
+      show($('invMsg'), 'Receipt shared.', 'ok');
+      loadInvoices(JOBROW.id); loadNotes(JOBROW.id);
+    } else if (how === 'downloaded') show($('invMsg'), 'This device can\'t share files, so the receipt has been downloaded instead.', 'ok');
   }));
   $('invList').querySelectorAll('[data-pdf]').forEach(btn => btn.addEventListener('click', async () => {
     const v = INVOICES.find(x => x.id === btn.dataset.pdf); if (!v) return;
@@ -2055,6 +2076,16 @@ async function emailInvoice(invoiceId, doc) {
 }
 
 // Rebuild an invoice's PDF from what was saved.
+async function sharePdf(doc, name) {
+  const file = new File([doc.output('blob')], name, { type: 'application/pdf' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: name }); return 'shared'; }
+    catch (e) { if (e && e.name === 'AbortError') return 'cancelled'; }
+  }
+  doc.save(name);
+  return 'downloaded';
+}
+
 async function invoicePdf(v) {
   const { data: ls } = await sb.from('invoice_lines').select('description,amount').eq('invoice_id', v.id).order('position');
   return buildInvoicePdf({
