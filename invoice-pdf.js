@@ -112,9 +112,7 @@ export function buildInvoicePdf(d) {
   if (company && d.customer_name && d.customer_name.trim().toLowerCase() !== company.toLowerCase()) {
     doc.text('FAO ' + String(d.customer_name), 110, yr); yr += 5;
   }
-  String(d.customer_address || d.address || '').split('\n').filter(Boolean).forEach(line => {
-    doc.text(doc.splitTextToSize(line, 80), 110, yr); yr += 5;
-  });
+  // 1 Jan 2027: no address pulled from the job onto invoices or receipts — name (and company) only.
 
   y = Math.max(yl, yr) + 10;
 
